@@ -1,329 +1,96 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EventHub Dashboard</title>
+
+    <title>Dashboard Invoice</title>
 
     <!-- CSS -->
     <link rel="stylesheet" href="uji.css" />
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Icons -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    />
   </head>
+
   <body>
-    <div class="container">
-      <!-- ================= SIDEBAR ================= -->
+    <!-- ================= HEADER ================= -->
+    <header class="container">
+      <h1>Dashboard Invoice</h1>
+      <p>Daftar Transaksi Menggunakan DOM</p>
+    </header>
 
-      <aside class="sidebar">
-        <div class="logo">
-          <div class="logo-circle">E</div>
-          <h2>EventHub</h2>
+    <!-- ================= MAIN ================= -->
+    <main class="container">
+      <!-- ============ RINGKASAN ============ -->
+      <section class="summary">
+        <div class="card">
+          <h3>Total Invoice</h3>
+          <h2 id="totalInvoice">0</h2>
         </div>
 
-        <ul class="menu">
-          <li>
-            <a href="#">
-              <i class="fa-regular fa-house"></i>
-              Dashboard
-            </a>
-          </li>
-
-          <li class="active">
-            <a href="#">
-              <i class="fa-regular fa-calendar"></i>
-              Event
-            </a>
-          </li>
-
-          <li>
-            <a href="#">
-              <i class="fa-solid fa-users"></i>
-              Attendees
-            </a>
-          </li>
-
-          <li>
-            <a href="#">
-              <i class="fa-solid fa-dollar-sign"></i>
-              Vendors
-            </a>
-          </li>
-
-          <li>
-            <a href="#">
-              <i class="fa-solid fa-chart-line"></i>
-              Analytics
-            </a>
-          </li>
-
-          <li>
-            <a href="#">
-              <i class="fa-solid fa-user"></i>
-              User Admin
-            </a>
-          </li>
-        </ul>
-
-        <div class="bottom-menu">
-          <a href="#">
-            <i class="fa-solid fa-gear"></i>
-            Settings
-          </a>
-
-          <a href="#">
-            <i class="fa-regular fa-circle-question"></i>
-            Help Center
-          </a>
-
-          <div class="upgrade">
-            <h3>Ready to unlock more Power?</h3>
-
-            <p>Unlock premium features to level up your work experience.</p>
-
-            <button>Upgrade to Pro</button>
-          </div>
+        <div class="card">
+          <h3>Total Pendapatan</h3>
+          <h2 id="totalPendapatan">Rp 0</h2>
         </div>
-      </aside>
 
-      <!-- ================= CONTENT ================= -->
-
-      <main class="content">
-        <!-- HEADER -->
-
-        <header class="topbar">
-          <div class="search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-
-            <input type="text" placeholder="Search" />
-          </div>
-
-          <div class="top-right">
-            <i class="fa-regular fa-moon"></i>
-
-            <i class="fa-regular fa-bell"></i>
-
-            <div class="profile">
-              <img src="foto-khusus/part-2.jpg" alt="" />
-
-              <span>Putra Rizki</span>
-
-              <i class="fa-solid fa-chevron-down"></i>
-            </div>
-          </div>
-        </header>
-
-        <h1>Event Management</h1>
-
-        <!-- ================= CARD ================= -->
-
-        <section class="cards">
-          <!-- LEFT -->
-
-          <div class="left-card">
-            <h2>Attendee Growth</h2>
-
-            <div class="form-group">
-              <label>Event Name</label>
-
-              <input type="text" value="Corporate Marketing" />
-            </div>
-
-            <div class="form-group">
-              <label>Date</label>
-
-              <input type="text" value="12/05/2024" />
-            </div>
-
-            <div class="form-group">
-              <label>Location</label>
-
-              <input type="text" value="Grand UT Town Lt. 2" />
-            </div>
-
-            <div class="form-group">
-              <label>Income</label>
-
-              <input type="text" value="$20,00" />
-            </div>
-
-            <div class="form-group">
-              <label>Attendees</label>
-
-              <input type="text" value="200" />
-            </div>
-          </div>
-
-          <!-- RIGHT -->
-
-          <div class="right-card">
-            <div class="card-header">
-              <h3>Event Details</h3>
-
-              <a href="#">Export</a>
-            </div>
-
-            <div class="detail">
-              <span>Event Name</span>
-
-              <h3>Corporate Marketing</h3>
-            </div>
-
-            <div class="grid">
-              <div>
-                <span>Income</span>
-
-                <h4>$40,00</h4>
-              </div>
-
-              <div>
-                <span>Sponsorship</span>
-
-                <h4>GreenTech Innovation Inc.</h4>
-              </div>
-
-              <div>
-                <span>Date</span>
-
-                <h4>December 5, 2024</h4>
-              </div>
-
-              <div>
-                <span>Location</span>
-
-                <h4>Pondok IT IDN Lt.2</h4>
-              </div>
-            </div>
-
-            <h4>Facilitator</h4>
-
-            <div class="avatars">
-              <img src="foto-khusus/testi-cwok.jpg" alt="" />
-              <img src="foto-khusus/testi-siti.jpg" alt="" />
-              <img src="foto-khusus/testimoni.jpg" alt="" />
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= TABLE ================= -->
-
-        <section class="history">
-          <div class="history-top">
-            <h2>Event List History</h2>
-
-            <button>
-              <i class="fa-solid fa-plus"></i>
-              Add Event
-            </button>
-          </div>
-
-          <div class="filter">
-            <input type="text" placeholder="Search" />
-
-            <select>
-              <option>All Data</option>
-            </select>
-
-            <button>Filter</button>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th>Event Name</th>
-
-                <th>Organizer</th>
-
-                <th>Email</th>
-
-                <th>Date</th>
-
-                <th>Location</th>
-
-                <th>Status</th>
-
-                <th>Attendees</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr>
-                <td>Corporate Marketing</td>
-
-                <td>Putra Rizki</td>
-
-                <td>rzktomo@gmail.com</td>
-
-                <td>31 juli, 2026</td>
-
-                <td>SCH Lt.3</td>
-
-                <td><span class="ongoing">Ongoing</span></td>
-
-                <td>200</td>
-              </tr>
-
-              <tr>
-                <td>Gathering Designer</td>
-
-                <td>khoiruzzani</td>
-
-                <td>khzeni@gmail.com</td>
-
-                <td>January 2, 2025</td>
-
-                <td>Gedung RSJ Lt.4</td>
-
-                <td><span class="upcoming">Upcoming</span></td>
-
-                <td>200</td>
-              </tr>
-
-              <tr>
-                <td>Workshop UIUX</td>
-
-                <td>Rahmat Dani Subarkah</td>
-
-                <td>Subarkah@gmail.com</td>
-
-                <td>December 8, 2024</td>
-
-                <td>Gedung utama PP Ora Aji Lt.2</td>
-
-                <td><span class="completed">Completed</span></td>
-
-                <td>200</td>
-              </tr>
-
-              <tr>
-                <td>Gathering Developer</td>
-
-                <td>Andi Tirta</td>
-
-                <td>Tirta@gmail.com</td>
-
-                <td>December 5, 2024</td>
-
-                <td>Gedung RC Lt.1</td>
-
-                <td><span class="completed">Completed</span></td>
-
-                <td>200</td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-      </main>
-    </div>
+        <div class="card">
+          <h3>Invoice Paid</h3>
+          <h2 id="invoicePaid">0</h2>
+        </div>
+      </section>
+
+      <!-- ============ TOOLBAR ============ -->
+      <section class="toolbar">
+        <input
+          type="text"
+          id="searchInvoice"
+          placeholder="🔍 Cari Nomor Invoice..."
+        />
+
+        <div class="toolbar-button">
+          <button id="btnTambah">➕ Tambah</button>
+
+          <button id="btnRefresh">🔄 Refresh</button>
+        </div>
+      </section>
+
+      <!-- ============ TABEL TRANSAKSI ============ -->
+      <section class="table-section">
+        <h2>Daftar Transaksi</h2>
+
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>No Invoice</th>
+              <th>Tanggal</th>
+              <th>Customer</th>
+              <th>Kasir</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="transactionTable">
+            <!-- Data akan ditampilkan oleh JavaScript -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============ DETAIL INVOICE ============ -->
+      <section class="detail-section">
+        <h2>Detail Invoice</h2>
+
+        <div id="invoiceDetail" class="invoice-detail">
+          <p>
+            Klik tombol
+            <strong>Detail</strong>
+            untuk melihat informasi invoice.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="index.js"></script>
   </body>
 </html>
