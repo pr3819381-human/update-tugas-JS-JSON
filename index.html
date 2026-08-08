@@ -3,94 +3,225 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Dashboard Invoice</title>
-
-    <!-- CSS -->
+    <title>To-Do List — Premium</title>
     <link rel="stylesheet" href="uji.css" />
   </head>
 
   <body>
-    <!-- ================= HEADER ================= -->
-    <header class="container">
-      <h1>Dashboard Invoice</h1>
-      <p>Daftar Transaksi Menggunakan DOM</p>
+    <header class="header">
+      <div class="header-image">
+        <img src="foto-khusus/tugasmasjujun.JPG" alt="To Do List Header" />
+        <div class="hero-overlay">
+          <span class="eyebrow">PERSONAL PRODUCTIVITY</span>
+          <h1>Organize your day.</h1>
+          <p>Simple tasks, beautifully managed.</p>
+        </div>
+      </div>
     </header>
 
-    <!-- ================= MAIN ================= -->
     <main class="container">
-      <!-- ============ RINGKASAN ============ -->
-      <section class="summary">
-        <div class="card">
-          <h3>Total Invoice</h3>
-          <h2 id="totalInvoice">0</h2>
-        </div>
-
-        <div class="card">
-          <h3>Total Pendapatan</h3>
-          <h2 id="totalPendapatan">Rp 0</h2>
-        </div>
-
-        <div class="card">
-          <h3>Invoice Paid</h3>
-          <h2 id="invoicePaid">0</h2>
-        </div>
-      </section>
-
-      <!-- ============ TOOLBAR ============ -->
-      <section class="toolbar">
-        <input
-          type="text"
-          id="searchInvoice"
-          placeholder="🔍 Cari Nomor Invoice..."
-        />
-
-        <div class="toolbar-button">
-          <button id="btnTambah">➕ Tambah</button>
-
-          <button id="btnRefresh">🔄 Refresh</button>
-        </div>
-      </section>
-
-      <!-- ============ TABEL TRANSAKSI ============ -->
-      <section class="table-section">
-        <h2>Daftar Transaksi</h2>
-
-        <table class="invoice-table">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>No Invoice</th>
-              <th>Tanggal</th>
-              <th>Customer</th>
-              <th>Kasir</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-
-          <tbody id="transactionTable">
-            <!-- Data akan ditampilkan oleh JavaScript -->
-          </tbody>
-        </table>
-      </section>
-
-      <!-- ============ DETAIL INVOICE ============ -->
-      <section class="detail-section">
-        <h2>Detail Invoice</h2>
-
-        <div id="invoiceDetail" class="invoice-detail">
-          <p>
-            Klik tombol
-            <strong>Detail</strong>
-            untuk melihat informasi invoice.
+      <section class="topbar">
+        <div>
+          <p class="welcome">MY WORKSPACE</p>
+          <h1>📝 To-Do List</h1>
+          <p class="subtitle">
+            Keep your priorities clear and your progress visible.
           </p>
+        </div>
+        <button id="addTaskBtn" class="add-task-btn">＋ Add task</button>
+      </section>
+
+      <section class="dashboard">
+        <div class="stat-card">
+          <span class="stat-icon">◷</span>
+          <div>
+            <small>Total tasks</small><strong id="totalCount">0</strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon success">✓</span>
+          <div>
+            <small>Completed</small><strong id="completedCount">0</strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon warning">!</span>
+          <div>
+            <small>Remaining</small><strong id="remainingCount">0</strong>
+          </div>
+        </div>
+        <div class="progress-card">
+          <div class="progress-head">
+            <small>Daily progress</small><strong id="progressText">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="task-tabs">
+        <button class="tab active" id="todayTab">📅 Today</button>
+        <button class="tab" id="tomorrowTab">📅 Tomorrow</button>
+      </nav>
+
+      <section class="toolbar">
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search tasks, notes, category..."
+          />
+        </div>
+        <select id="filterCategory" class="filter-select">
+          <option value="all">All categories</option>
+          <option value="Personal">Personal</option>
+          <option value="Work">Work</option>
+          <option value="Finance">Finance</option>
+          <option value="Business">Business</option>
+        </select>
+        <select id="sortSelect" class="filter-select">
+          <option value="date">Sort: Date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="name">Sort: Name</option>
+        </select>
+        <button id="themeBtn" class="icon-btn" title="Toggle dark mode">
+          ☾
+        </button>
+      </section>
+
+      <section class="todo-section">
+        <div class="section-heading">
+          <div>
+            <h2>Tasks</h2>
+            <span id="resultCount">0 tasks</span>
+          </div>
+          <button id="clearCompletedBtn" class="text-btn">
+            Clear completed
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="todo-table">
+            <thead>
+              <tr>
+                <th class="check-column">✓</th>
+                <th>Date</th>
+                <th>Task</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Notes</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="todoList"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state">
+            <div>✦</div>
+            <h3>No tasks found</h3>
+            <p>Try another search or create a new task.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="calendar-section">
+        <div class="calendar-title">
+          <div>
+            <span class="section-kicker">PLANNER</span>
+            <h2>📅 Calendar</h2>
+          </div>
+          <span id="calendarTaskCount"></span>
+        </div>
+        <div class="calendar-header">
+          <button id="prevMonth" class="calendar-arrow">‹</button>
+          <h3 id="currentMonth"></h3>
+          <div class="calendar-navigation">
+            <button id="todayBtn" class="today-btn">Today</button>
+            <button id="nextMonth" class="calendar-arrow">›</button>
+          </div>
+        </div>
+        <div class="calendar">
+          <div class="calendar-days">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+            <span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="calendarDates" class="calendar-dates"></div>
         </div>
       </section>
     </main>
 
-    <!-- JavaScript -->
+    <div id="taskModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <span class="section-kicker">TASK EDITOR</span>
+            <h2 id="modalTitle">Add Task</h2>
+          </div>
+          <button type="button" id="closeModalBtn" class="modal-close">
+            ×
+          </button>
+        </div>
+
+        <form id="taskForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="taskInput">Task</label>
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="What needs to be done?"
+                required
+                maxlength="100"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="dateInput">Date & time</label>
+              <input type="datetime-local" id="dateInput" required />
+            </div>
+
+            <div class="form-group">
+              <label for="categoryInput">Category</label>
+              <select id="categoryInput">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Finance">Finance</option>
+                <option value="Business">Business</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="priorityInput">Priority</label>
+              <select id="priorityInput">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="notesInput">Notes</label>
+              <textarea
+                id="notesInput"
+                placeholder="Add a useful note..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="button" id="cancelBtn" class="cancel-btn">
+              Cancel
+            </button>
+            <button type="submit" id="saveTaskBtn" class="save-btn">
+              Save task
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
     <script src="index.js"></script>
   </body>
 </html>

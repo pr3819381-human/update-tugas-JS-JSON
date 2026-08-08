@@ -1,1005 +1,932 @@
-const transactions = [
+// ========================================
+// 1. ARRAY TODO
+// ========================================
+
+let todos = [
   {
-    id: "ae7cc946-2af5-4298-bdbf-d1d390c9edd8",
-    invoice_number: "SI/00079",
-    invoice_date: "2026-08-04T00:00:00.000Z",
-    company_id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-    company: {
-      id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-      name: "Landtick Company",
-      address: "Sleman, Yogyakarta",
-      logo_url:
-        "https://res.cloudinary.com/dwzhb0ozu/image/upload/v1778083818/companies/ao1jxojypeqmfi5rs9un.webp",
-      email: "landtick99@gmail.com",
-      phone: "0859106962315",
-    },
-    shift_id: "0bf0bafc-fac6-4cd9-bf52-8d9d70f2429d",
-    shift: {
-      id: "0bf0bafc-fac6-4cd9-bf52-8d9d70f2429d",
-      shift_number: "SH-20260804-0002",
-    },
-    customer_id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-    customer: {
-      id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-      name: "POS Customer",
-      company_name: null,
-      email: null,
-      address: null,
-      phone: null,
-    },
-    cashier_id: "8ad089c4-3e0f-470b-938d-f9f95bc854cb",
-    cashier: {
-      id: "8ad089c4-3e0f-470b-938d-f9f95bc854cb",
-      full_name: "Kia",
-    },
-    currency: "IDR",
-    subtotal: 160000,
-    tax_total: 17600,
-    total: 97600,
-    document_status: "posted",
-    payment_status: "paid",
-    paid_amount: 97600,
-    outstanding: 0,
-    note: null,
-    created_at: "2026-08-04T07:24:03.287Z",
-    updated_at: "2026-08-04T07:24:23.589Z",
-    is_pos: true,
-    is_compliment: false,
-    is_tax_inclusive: false,
-    sales_invoice_items: [
-      {
-        id: "0a7e8830-16c3-4202-afa2-452df7c1ec09",
-        product_id: "4de5d5e7-e645-4a0a-936d-5c39bade9b29",
-        product: {
-          id: "4de5d5e7-e645-4a0a-936d-5c39bade9b29",
-          name: "Cleaning Macbook Semua Series ",
-          sku: "SKU/00004",
-          images: [],
-          purchase_price: 100000,
-          sale_price: 200000,
-          is_stock_tracked: false,
-          can_be_purchased: true,
-          can_be_sold: true,
-          sell_account_id: "2a68e875-3599-456a-b31f-124d1250cd0f",
-          purchase_account_id: "6f67fd56-4487-4169-ada7-98c330efac59",
-          track_account_id: "b2e18e99-080e-4df7-93ea-bbbdad631d58",
-          product_category: {
-            id: "0459f2b7-0cc5-4cd3-8c10-134e97a7412b",
-            name: "Elektronik",
-          },
-          unit: {
-            id: "5c6cb1f1-1b03-41b6-8c4b-90cb12118317",
-            name: "Pcs",
-            code: "Pcs",
-          },
-        },
-        description: "Cleaning Macbook Semua Series ",
-        quantity: 1,
-        unit_price: 200000,
-        discount: 20,
-        tax_id: "d26a1f01-c24f-4e66-b624-4a2134d5fa23",
-        tax: {
-          id: "d26a1f01-c24f-4e66-b624-4a2134d5fa23",
-          name: "PPN 11%",
-          rate: 11,
-        },
-        line_total: 160000,
-        is_compliment: false,
-      },
-    ],
-    transaction_fees: [],
-    additional_discounts: [
-      {
-        id: "274ac5da-2a5d-492e-bc6c-17132be74bff",
-        name: "Diskon Owner",
-        type: "percent",
-        value: 50,
-        amount: 80000,
-      },
-    ],
-    payments: [
-      {
-        id: "ffc62162-56bb-4fc7-8c30-b4aaf83c0003",
-        method: "QRIS JAGO",
-        amount: 97600,
-        account_id: "f62079f4-f6b0-4887-aea1-c30f9e0dcf83",
-        account: {
-          id: "f62079f4-f6b0-4887-aea1-c30f9e0dcf83",
-          name: "Rekening Jago",
-        },
-        reference_no: "IP/00054",
-        note: "Payment for SI/00079",
-        payment_date: "2026-08-04T00:00:00.000Z",
-      },
-    ],
+    id: 1,
+    task: "Menyelesaikan tugas JavaScript",
+    date: "2026-08-08T10:00",
+    category: "Work",
+    priority: "High",
+    notes: "Gunakan array, object, boolean, dan DOM.",
+    completed: false,
   },
   {
-    id: "9e06faf9-f955-4def-b573-cb9f843f0dc4",
-    invoice_number: "SI/00078",
-    invoice_date: "2026-07-25T00:00:00.000Z",
-    company_id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-    company: {
-      id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-      name: "Landtick Company",
-      address: "Sleman, Yogyakarta",
-      logo_url:
-        "https://res.cloudinary.com/dwzhb0ozu/image/upload/v1778083818/companies/ao1jxojypeqmfi5rs9un.webp",
-      email: "landtick99@gmail.com",
-      phone: "0859106962315",
-    },
-    shift_id: "f05b0045-c7ab-4160-9b87-7a1739be3b84",
-    shift: {
-      id: "f05b0045-c7ab-4160-9b87-7a1739be3b84",
-      shift_number: "SH-20260721-0002",
-    },
-    customer_id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-    customer: {
-      id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-      name: "POS Customer",
-      company_name: null,
-      email: null,
-      address: null,
-      phone: null,
-    },
-    cashier_id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-    cashier: {
-      id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-      full_name: "Landtick",
-    },
-    currency: "IDR",
-    subtotal: 5500000,
-    tax_total: 0,
-    total: 5500000,
-    document_status: "posted",
-    payment_status: "paid",
-    paid_amount: 5500000,
-    outstanding: 0,
-    note: null,
-    created_at: "2026-07-25T05:50:22.610Z",
-    updated_at: "2026-07-25T05:50:52.396Z",
-    is_pos: true,
-    is_compliment: false,
-    is_tax_inclusive: false,
-    sales_invoice_items: [
-      {
-        id: "71f20ba4-746f-43a9-be82-67086c20a9e5",
-        product_id: "5e557e4a-2f5b-411a-87fd-5c58e2a9999f",
-        product: {
-          id: "5e557e4a-2f5b-411a-87fd-5c58e2a9999f",
-          name: 'Macbook Pro 2017 15" 16/512',
-          sku: "SKU/00001",
-          images: [
-            "https://res.cloudinary.com/dwzhb0ozu/image/upload/v1777647195/products/x0zicqy20x8lhgxgm5th.webp",
-          ],
-          purchase_price: 4000000,
-          sale_price: 5500000,
-          is_stock_tracked: false,
-          can_be_purchased: true,
-          can_be_sold: true,
-          sell_account_id: "2a68e875-3599-456a-b31f-124d1250cd0f",
-          purchase_account_id: "6f67fd56-4487-4169-ada7-98c330efac59",
-          track_account_id: "b2e18e99-080e-4df7-93ea-bbbdad631d58",
-          product_category: {
-            id: "0459f2b7-0cc5-4cd3-8c10-134e97a7412b",
-            name: "Elektronik",
-          },
-          unit: {
-            id: "5c6cb1f1-1b03-41b6-8c4b-90cb12118317",
-            name: "Pcs",
-            code: "Pcs",
-          },
-        },
-        description: 'Macbook Pro 2017 15" 16/512',
-        quantity: 1,
-        unit_price: 5500000,
-        discount: 0,
-        tax_id: null,
-        tax: null,
-        line_total: 5500000,
-        is_compliment: false,
-      },
-    ],
-    transaction_fees: [],
-    additional_discounts: [],
-    payments: [
-      {
-        id: "bed418a8-ddec-4a46-a118-f358d85cfc87",
-        method: "Cash (Tunai)",
-        amount: 5500000,
-        account_id: "e58b1d05-39b3-44a3-880c-d9a8a58e144b",
-        account: {
-          id: "e58b1d05-39b3-44a3-880c-d9a8a58e144b",
-          name: "Kas",
-        },
-        reference_no: "IP/00053",
-        note: null,
-        payment_date: "2026-07-25T00:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "ce1969fa-c762-4809-aec3-dcd1c8c4e300",
-    invoice_number: "SI/00077",
-    invoice_date: "2026-07-21T00:00:00.000Z",
-    company_id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-    company: {
-      id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-      name: "Landtick Company",
-      address: "Sleman, Yogyakarta",
-      logo_url:
-        "https://res.cloudinary.com/dwzhb0ozu/image/upload/v1778083818/companies/ao1jxojypeqmfi5rs9un.webp",
-      email: "landtick99@gmail.com",
-      phone: "0859106962315",
-    },
-    shift_id: "f05b0045-c7ab-4160-9b87-7a1739be3b84",
-    shift: {
-      id: "f05b0045-c7ab-4160-9b87-7a1739be3b84",
-      shift_number: "SH-20260721-0002",
-    },
-    customer_id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-    customer: {
-      id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-      name: "POS Customer",
-      company_name: null,
-      email: null,
-      address: null,
-      phone: null,
-    },
-    cashier_id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-    cashier: {
-      id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-      full_name: "Landtick",
-    },
-    currency: "IDR",
-    subtotal: 15000,
-    tax_total: 0,
-    total: 15000,
-    document_status: "posted",
-    payment_status: "paid",
-    paid_amount: 15000,
-    outstanding: 0,
-    note: null,
-    created_at: "2026-07-21T04:04:04.073Z",
-    updated_at: "2026-07-21T04:04:44.540Z",
-    is_pos: true,
-    is_compliment: false,
-    is_tax_inclusive: false,
-    sales_invoice_items: [
-      {
-        id: "40318f4b-284c-4e88-b439-3e3fe6d58cfa",
-        product_id: "7509a138-313c-45fd-9403-6197c869b6e1",
-        product: {
-          id: "7509a138-313c-45fd-9403-6197c869b6e1",
-          name: "Paket Produk A",
-          sku: "SKU/00011",
-          images: [],
-          purchase_price: 0,
-          sale_price: 15000,
-          is_stock_tracked: false,
-          can_be_purchased: false,
-          can_be_sold: true,
-          sell_account_id: "2a68e875-3599-456a-b31f-124d1250cd0f",
-          purchase_account_id: null,
-          track_account_id: null,
-          product_category: {
-            id: "30c994c1-82bf-48d1-81e7-ed47a80a6936",
-            name: "F&B",
-          },
-          unit: {
-            id: "5c6cb1f1-1b03-41b6-8c4b-90cb12118317",
-            name: "Pcs",
-            code: "Pcs",
-          },
-        },
-        description: "Paket Produk A",
-        quantity: 1,
-        unit_price: 15000,
-        discount: 0,
-        tax_id: null,
-        tax: null,
-        line_total: 15000,
-        is_compliment: false,
-      },
-    ],
-    transaction_fees: [],
-    additional_discounts: [],
-    payments: [
-      {
-        id: "8498b942-5625-4fd3-ac9e-ba8826128bbe",
-        method: "Qris Dana",
-        amount: 15000,
-        account_id: "bc736afc-c23c-4e3e-9c1c-551c18239e2c",
-        account: {
-          id: "bc736afc-c23c-4e3e-9c1c-551c18239e2c",
-          name: "Rekening Bank",
-        },
-        reference_no: "IP/00052",
-        note: "Payment for SI/00077",
-        payment_date: "2026-07-21T00:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "455e338d-e329-48a8-83af-fa3e8db65a91",
-    invoice_number: "SI/00076",
-    invoice_date: "2026-07-19T00:00:00.000Z",
-    company_id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-    company: {
-      id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-      name: "Landtick Company",
-      address: "Sleman, Yogyakarta",
-      logo_url:
-        "https://res.cloudinary.com/dwzhb0ozu/image/upload/v1778083818/companies/ao1jxojypeqmfi5rs9un.webp",
-      email: "landtick99@gmail.com",
-      phone: "0859106962315",
-    },
-    shift_id: "b408fe7e-8f2f-4957-9f4c-c1906aa2c769",
-    shift: {
-      id: "b408fe7e-8f2f-4957-9f4c-c1906aa2c769",
-      shift_number: "SH-20260702-0002",
-    },
-    customer_id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-    customer: {
-      id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-      name: "POS Customer",
-      company_name: null,
-      email: null,
-      address: null,
-      phone: null,
-    },
-    cashier_id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-    cashier: {
-      id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-      full_name: "Landtick",
-    },
-    currency: "IDR",
-    subtotal: 15000,
-    tax_total: 1650,
-    total: 16650,
-    document_status: "posted",
-    payment_status: "paid",
-    paid_amount: 20000,
-    outstanding: 0,
-    note: null,
-    created_at: "2026-07-18T23:36:24.743Z",
-    updated_at: "2026-07-18T23:36:30.918Z",
-    is_pos: true,
-    is_compliment: false,
-    is_tax_inclusive: false,
-    sales_invoice_items: [
-      {
-        id: "4a0d8b72-a9ab-4195-93eb-92fc98480c60",
-        product_id: "7509a138-313c-45fd-9403-6197c869b6e1",
-        product: {
-          id: "7509a138-313c-45fd-9403-6197c869b6e1",
-          name: "Paket Produk A",
-          sku: "SKU/00011",
-          images: [],
-          purchase_price: 0,
-          sale_price: 15000,
-          is_stock_tracked: false,
-          can_be_purchased: false,
-          can_be_sold: true,
-          sell_account_id: "2a68e875-3599-456a-b31f-124d1250cd0f",
-          purchase_account_id: null,
-          track_account_id: null,
-          product_category: {
-            id: "30c994c1-82bf-48d1-81e7-ed47a80a6936",
-            name: "F&B",
-          },
-          unit: {
-            id: "5c6cb1f1-1b03-41b6-8c4b-90cb12118317",
-            name: "Pcs",
-            code: "Pcs",
-          },
-        },
-        description: "Paket Produk A",
-        quantity: 1,
-        unit_price: 15000,
-        discount: 0,
-        tax_id: "d26a1f01-c24f-4e66-b624-4a2134d5fa23",
-        tax: {
-          id: "d26a1f01-c24f-4e66-b624-4a2134d5fa23",
-          name: "PPN 11%",
-          rate: 11,
-        },
-        line_total: 15000,
-        is_compliment: false,
-      },
-    ],
-    transaction_fees: [],
-    additional_discounts: [],
-    payments: [
-      {
-        id: "84d9af8c-8b88-40f5-bfc5-d0581ac65aa8",
-        method: "Cash (Tunai)",
-        amount: 20000,
-        account_id: "e58b1d05-39b3-44a3-880c-d9a8a58e144b",
-        account: {
-          id: "e58b1d05-39b3-44a3-880c-d9a8a58e144b",
-          name: "Kas",
-        },
-        reference_no: "IP/00051",
-        note: null,
-        payment_date: "2026-07-18T00:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "9e94cbf7-3ba4-456f-a562-c097640410ff",
-    invoice_number: "SI/00074",
-    invoice_date: "2026-07-18T00:00:00.000Z",
-    company_id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-    company: {
-      id: "bb007318-c4a5-4a81-9518-d8260685bfc5",
-      name: "Landtick Company",
-      address: "Sleman, Yogyakarta",
-      logo_url:
-        "https://res.cloudinary.com/dwzhb0ozu/image/upload/v1778083818/companies/ao1jxojypeqmfi5rs9un.webp",
-      email: "landtick99@gmail.com",
-      phone: "0859106962315",
-    },
-    shift_id: "b408fe7e-8f2f-4957-9f4c-c1906aa2c769",
-    shift: {
-      id: "b408fe7e-8f2f-4957-9f4c-c1906aa2c769",
-      shift_number: "SH-20260702-0002",
-    },
-    customer_id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-    customer: {
-      id: "1cadb635-e5ea-4f2d-8f25-e0e8f639bb25",
-      name: "POS Customer",
-      company_name: null,
-      email: null,
-      address: null,
-      phone: null,
-    },
-    cashier_id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-    cashier: {
-      id: "a3b31f88-2bdb-43a9-b18b-076834912283",
-      full_name: "Landtick",
-    },
-    currency: "IDR",
-    subtotal: 15000,
-    tax_total: 0,
-    total: 15000,
-    document_status: "posted",
-    payment_status: "paid",
-    paid_amount: 20000,
-    outstanding: 0,
-    note: null,
-    created_at: "2026-07-18T05:36:46.900Z",
-    updated_at: "2026-07-18T05:36:53.586Z",
-    is_pos: true,
-    is_compliment: false,
-    is_tax_inclusive: false,
-    sales_invoice_items: [
-      {
-        id: "0b327ac1-0a7c-4b62-865c-9c8de6ba1983",
-        product_id: "7509a138-313c-45fd-9403-6197c869b6e1",
-        product: {
-          id: "7509a138-313c-45fd-9403-6197c869b6e1",
-          name: "Paket Produk A",
-          sku: "SKU/00011",
-          images: [],
-          purchase_price: 0,
-          sale_price: 15000,
-          is_stock_tracked: false,
-          can_be_purchased: false,
-          can_be_sold: true,
-          sell_account_id: "2a68e875-3599-456a-b31f-124d1250cd0f",
-          purchase_account_id: null,
-          track_account_id: null,
-          product_category: {
-            id: "30c994c1-82bf-48d1-81e7-ed47a80a6936",
-            name: "F&B",
-          },
-          unit: {
-            id: "5c6cb1f1-1b03-41b6-8c4b-90cb12118317",
-            name: "Pcs",
-            code: "Pcs",
-          },
-        },
-        description: "Paket Produk A",
-        quantity: 1,
-        unit_price: 15000,
-        discount: 0,
-        tax_id: null,
-        tax: null,
-        line_total: 15000,
-        is_compliment: false,
-      },
-    ],
-    transaction_fees: [],
-    additional_discounts: [],
-    payments: [
-      {
-        id: "e9e367da-381b-4f75-9d60-2621c68d0587",
-        method: "Cash (Tunai)",
-        amount: 20000,
-        account_id: "e58b1d05-39b3-44a3-880c-d9a8a58e144b",
-        account: {
-          id: "e58b1d05-39b3-44a3-880c-d9a8a58e144b",
-          name: "Kas",
-        },
-        reference_no: "IP/00050",
-        note: null,
-        payment_date: "2026-07-18T00:00:00.000Z",
-      },
-    ],
+    id: 2,
+    task: "Belajar DOM Manipulation",
+    date: "2026-08-08T14:00",
+    category: "Personal",
+    priority: "Medium",
+    notes: "Pelajari querySelector dan event listener.",
+    completed: true,
   },
 ];
-// =========================================
-// TUGAS JAVASCRIPT
-// Destructuring, Function, Rest Parameter
-// Nama : Putra Rizki
-// =========================================
 
-// ================================
-// Menampilkan Data Invoice
-// ================================
+// ========================================
+// 2. VARIABEL GLOBAL
+// ========================================
 
-console.log("========== DAFTAR INVOICE ==========\n");
+let editingId = null;
+let currentTab = "today";
 
-transactions.forEach((transaction, index) => {
-  const {
-    invoice_number,
-    invoice_date,
-    subtotal,
-    tax_total,
-    total,
-    payment_status,
-    document_status,
-    company: { name: company_name },
-    customer: { name: customer_name },
-    cashier: { full_name: cashier_name },
-    payments,
-    sales_invoice_items,
-  } = transaction;
+let currentCalendarDate = new Date();
 
-  console.log(`Invoice ${index + 1}`);
-  console.log("--------------------------------");
-  console.log("No Invoice     :", invoice_number);
-  console.log("Tanggal        :", invoice_date);
-  console.log("Perusahaan     :", company_name);
-  console.log("Customer       :", customer_name);
-  console.log("Kasir          :", cashier_name);
-  console.log("Subtotal       :", subtotal);
-  console.log("Pajak          :", tax_total);
-  console.log("Total          :", total);
-  console.log("Status Dokumen :", document_status);
-  console.log("Status Bayar   :", payment_status);
+// ========================================
+// 3. AMBIL ELEMENT HTML
+// ========================================
 
-  console.log("\nProduk");
+const addTaskBtn = document.getElementById("addTaskBtn");
 
-  sales_invoice_items.forEach((item) => {
-    const {
-      quantity,
-      unit_price,
-      line_total,
-      product: { name },
-    } = item;
+const taskModal = document.getElementById("taskModal");
+const closeModalBtn = document.getElementById("closeModalBtn");
+const cancelBtn = document.getElementById("cancelBtn");
 
-    console.log(`- ${name}`);
-    console.log(`  Qty   : ${quantity}`);
-    console.log(`  Harga : ${unit_price}`);
-    console.log(`  Total : ${line_total}`);
-  });
+const taskForm = document.getElementById("taskForm");
 
-  console.log("\nPembayaran");
+const modalTitle = document.getElementById("modalTitle");
 
-  payments.forEach((payment) => {
-    const { method, amount } = payment;
+const taskInput = document.getElementById("taskInput");
+const dateInput = document.getElementById("dateInput");
+const categoryInput = document.getElementById("categoryInput");
+const priorityInput = document.getElementById("priorityInput");
+const notesInput = document.getElementById("notesInput");
 
-    console.log(`Metode : ${method}`);
-    console.log(`Nominal: ${amount}`);
-  });
+const todoList = document.getElementById("todoList");
+const emptyState = document.getElementById("emptyState");
 
-  console.log("\n====================================\n");
-});
+const totalCount = document.getElementById("totalCount");
+const completedCount = document.getElementById("completedCount");
+const remainingCount = document.getElementById("remainingCount");
 
-// ================================
-// Function Tambah Transaction
-// ================================
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
 
-function tambahTransaction(transaction) {
-  const {
-    id,
-    invoice_number,
-    invoice_date,
-    subtotal,
-    tax_total,
-    total,
-    payment_status,
-    document_status,
-    company,
-    customer,
-    cashier,
-    sales_invoice_items = [],
-    payments = [],
-  } = transaction;
+const searchInput = document.getElementById("searchInput");
+const filterCategory = document.getElementById("filterCategory");
+const sortSelect = document.getElementById("sortSelect");
 
-  transactions.push({
-    id,
-    invoice_number,
-    invoice_date,
-    subtotal,
-    tax_total,
-    total,
-    payment_status,
-    document_status,
-    company,
-    customer,
-    cashier,
-    sales_invoice_items,
-    payments,
-  });
+const todayTab = document.getElementById("todayTab");
+const tomorrowTab = document.getElementById("tomorrowTab");
 
-  console.log("\nTransaction berhasil ditambahkan!\n");
+const clearCompletedBtn = document.getElementById("clearCompletedBtn");
+
+const resultCount = document.getElementById("resultCount");
+
+const themeBtn = document.getElementById("themeBtn");
+
+const toast = document.getElementById("toast");
+
+// Calendar
+const prevMonth = document.getElementById("prevMonth");
+const nextMonth = document.getElementById("nextMonth");
+const todayBtn = document.getElementById("todayBtn");
+
+const currentMonth = document.getElementById("currentMonth");
+const calendarDates = document.getElementById("calendarDates");
+const calendarTaskCount = document.getElementById("calendarTaskCount");
+
+// ========================================
+// 4. FUNGSI MEMBUKA MODAL
+// ========================================
+
+function openModal() {
+  editingId = null;
+
+  modalTitle.textContent = "Add Task";
+
+  taskForm.reset();
+
+  priorityInput.value = "Medium";
+  categoryInput.value = "Personal";
+
+  // Default tanggal = sekarang
+  const now = new Date();
+
+  const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
+
+  dateInput.value = localDate;
+
+  taskModal.style.display = "flex";
+
+  setTimeout(() => {
+    taskModal.classList.add("show");
+  }, 10);
+
+  taskModal.setAttribute("aria-hidden", "false");
+
+  taskInput.focus();
 }
 
-// ================================
-// Menambah Data Baru
-// ================================
+// ========================================
+// 5. FUNGSI MENUTUP MODAL
+// ========================================
 
-tambahTransaction({
-  id: "TRX-100",
-  invoice_number: "SI/00080",
-  invoice_date: "2026-08-05",
+function closeModal() {
+  taskModal.classList.remove("show");
 
-  subtotal: 500000,
-  tax_total: 55000,
-  total: 555000,
+  taskModal.setAttribute("aria-hidden", "true");
 
-  payment_status: "paid",
-  document_status: "posted",
+  setTimeout(() => {
+    taskModal.style.display = "none";
+  }, 180);
 
-  company: {
-    name: "Landtick Company",
-  },
+  editingId = null;
 
-  customer: {
-    name: "Putra Rizki",
-  },
+  taskForm.reset();
+}
 
-  cashier: {
-    full_name: "Admin",
-  },
+// ========================================
+// 6. FORMAT TANGGAL
+// ========================================
 
-  sales_invoice_items: [
-    {
-      quantity: 1,
-      unit_price: 500000,
-      line_total: 500000,
-      product: {
-        name: "Macbook Air M2",
-      },
-    },
-  ],
+function formatDate(dateString) {
+  const date = new Date(dateString);
 
-  payments: [
-    {
-      method: "Cash",
-      amount: 555000,
-    },
-  ],
-});
-
-// ================================
-// Function Bulk Delete
-// Rest Parameter (...ids)
-// ================================
-
-function bulkDeleteTransactionById(...ids) {
-  ids.forEach((id) => {
-    const index = transactions.findIndex(
-      (transaction) => transaction.id === id,
-    );
-
-    if (index !== -1) {
-      transactions.splice(index, 1);
-
-      console.log(`Transaction ${id} berhasil dihapus.`);
-    } else {
-      console.log(`Transaction ${id} tidak ditemukan.`);
-    }
+  return date.toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
   });
 }
 
-// ================================
-// Menghapus Data
-// ================================
+function formatTime(dateString) {
+  const date = new Date(dateString);
 
-bulkDeleteTransactionById(
-  "455e338d-e329-48a8-83af-fa3e8db65a91",
-  "9e94cbf7-3ba4-456f-a562-c097640410ff",
-);
-
-// ================================
-// Menampilkan Data Setelah Perubahan
-// ================================
-
-console.log("\n========== DATA TERBARU ==========\n");
-
-transactions.forEach((transaction, index) => {
-  const {
-    invoice_number,
-    invoice_date,
-    total,
-    customer: { name: customer_name },
-  } = transaction;
-
-  console.log(`${index + 1}. ${invoice_number}`);
-  console.log(`Tanggal  : ${invoice_date}`);
-  console.log(`Customer : ${customer_name}`);
-  console.log(`Total    : ${total}`);
-  console.log("--------------------------------");
-});
-// ================================
-// SUMMARY DASHBOARD
-// ================================
-
-const totalPendapatan = transactions.reduce((total, transaction) => {
-  return total + transaction.total;
-}, 0);
-
-const invoicePaid = transactions.filter(
-  (transaction) => transaction.payment_status === "paid",
-).length;
-
-document.getElementById("totalInvoice").textContent = totalInvoice;
-
-document.getElementById("totalPendapatan").textContent =
-  "Rp " + totalPendapatan.toLocaleString("id-ID");
-
-document.getElementById("invoicePaid").textContent = invoicePaid;
-// ================================
-// Function Format Rupiah
-// ================================
-
-function formatRupiah(angka) {
-  return "Rp " + angka.toLocaleString("id-ID");
-}
-// ================================
-// Menampilkan Daftar Transaction
-// ================================
-
-const transactionTable = document.getElementById("transactionTable");
-
-transactions.forEach((transaction, index) => {
-  const row = document.createElement("tr");
-
-  row.innerHTML = `
-        <td>${index + 1}</td>
-        <td>${transaction.invoice_number}</td>
-        <td>${new Date(transaction.invoice_date).toLocaleDateString("id-ID")}</td>
-        <td>${transaction.customer.name}</td>
-        <td>${transaction.cashier.full_name}</td>
-        <td>${formatRupiah(transaction.total)}</td>
-        <td>
-            <span class="${
-              transaction.payment_status === "paid"
-                ? "status-paid"
-                : "status-unpaid"
-            }">
-                ${transaction.payment_status}
-            </span>
-        </td>
-        <td>
-            <button class="btn-detail">Detail</button>
-        </td>
-    `;
-
-  const button = row.querySelector(".btn-detail");
-
-  button.addEventListener("click", () => {
-    tampilkanDetail(transaction);
+  return date.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
   });
-
-  transactionTable.appendChild(row);
-});
-// ================================
-// Detail Invoice
-// ================================
-
-function tampilkanDetail(transaction) {
-  const detail = document.getElementById("invoiceDetail");
-
-  detail.innerHTML = `
-        <h3>${transaction.invoice_number}</h3>
-
-        <p><strong>Tanggal :</strong> ${new Date(
-          transaction.invoice_date
-        ).toLocaleDateString("id-ID")}</p>
-
-        <p><strong>Perusahaan :</strong> ${transaction.company.name}</p>
-
-        <p><strong>Customer :</strong> ${transaction.customer.name}</p>
-
-        <p><strong>Kasir :</strong> ${transaction.cashier.full_name}</p>
-
-        <p><strong>Status Bayar :</strong> ${transaction.payment_status}</p>
-
-        <p><strong>Status Dokumen :</strong> ${transaction.document_status}</p>
-
-        <p><strong>Subtotal :</strong> ${formatRupiah(
-          transaction.subtotal
-        )}</p>
-
-        <p><strong>Pajak :</strong> ${formatRupiah(
-          transaction.tax_total
-        )}</p>
-
-        <p><strong>Total :</strong> ${formatRupiah(transaction.total)}</p>
-
-        <hr>
-
-        <h3>Produk</h3>
-
-        <ul>
-            ${transaction.sales_invoice_items
-              .map(
-                (item) => `
-                <li>
-                    ${item.product.name}
-                    <br>
-                    Qty : ${item.quantity}
-                    <br>
-                    Harga : ${formatRupiah(item.unit_price)}
-                    <br>
-                    Total : ${formatRupiah(item.line_total)}
-                </li>
-            `
-              )
-              .join("")}
-        </ul>
-
-        <hr>
-
-        <h3>Pembayaran</h3>
-
-        <ul>
-            ${transaction.payments
-              .map(
-                (payment) => `
-                <li>
-                    Metode : ${payment.method}
-                    <br>
-                    Nominal : ${formatRupiah(payment.amount)}
-                </li>
-            `
-              )
-              .join("")}
-        </ul>
-    `;
-}
-// ==============================
-// FUNGSI FORMAT
-// ==============================
-
-function formatRupiah(angka) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR"
-    }).format(angka);
 }
 
-function formatTanggal(tanggal) {
-    return new Date(tanggal).toLocaleDateString("id-ID", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
+function formatDateTime(dateString) {
+  return `${formatDate(dateString)} ${formatTime(dateString)}`;
+}
+
+// ========================================
+// 7. CEK APAKAH TANGGAL = HARI INI
+// ========================================
+
+function isToday(dateString) {
+  const date = new Date(dateString);
+  const today = new Date();
+
+  return (
+    date.getDate() === today.getDate() &&
+    date.getMonth() === today.getMonth() &&
+    date.getFullYear() === today.getFullYear()
+  );
+}
+
+// ========================================
+// 8. CEK APAKAH TANGGAL = BESOK
+// ========================================
+
+function isTomorrow(dateString) {
+  const date = new Date(dateString);
+
+  const tomorrow = new Date();
+
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  return (
+    date.getDate() === tomorrow.getDate() &&
+    date.getMonth() === tomorrow.getMonth() &&
+    date.getFullYear() === tomorrow.getFullYear()
+  );
+}
+
+// ========================================
+// 9. FILTER TASK BERDASARKAN TAB
+// ========================================
+
+function filterByTab(task) {
+  if (currentTab === "today") {
+    return isToday(task.date);
+  }
+
+  if (currentTab === "tomorrow") {
+    return isTomorrow(task.date);
+  }
+
+  return true;
+}
+
+// ========================================
+// 10. RENDER TODO
+// ========================================
+
+function renderTodos() {
+  let filteredTodos = [...todos];
+
+  // ------------------------------
+  // Filter Today / Tomorrow
+  // ------------------------------
+
+  filteredTodos = filteredTodos.filter(filterByTab);
+
+  // ------------------------------
+  // Search
+  // ------------------------------
+
+  const keyword = searchInput.value.toLowerCase().trim();
+
+  if (keyword !== "") {
+    filteredTodos = filteredTodos.filter((todo) => {
+      return (
+        todo.task.toLowerCase().includes(keyword) ||
+        todo.notes.toLowerCase().includes(keyword) ||
+        todo.category.toLowerCase().includes(keyword) ||
+        todo.priority.toLowerCase().includes(keyword)
+      );
     });
-}
+  }
 
-// ==============================
-// ELEMENT HTML
-// ==============================
+  // ------------------------------
+  // Filter Category
+  // ------------------------------
 
-const tableBody = document.getElementById("tableBody");
+  const selectedCategory = filterCategory.value;
 
-const totalInvoice = document.getElementById("totalInvoice");
-const totalPendapatan = document.getElementById("totalPendapatan");
-const invoiceLunas = document.getElementById("invoiceLunas");
-const invoiceBelum = document.getElementById("invoiceBelum");
+  if (selectedCategory !== "all") {
+    filteredTodos = filteredTodos.filter((todo) => {
+      return todo.category === selectedCategory;
+    });
+  }
 
-const searchInput = document.getElementById("search");
+  // ------------------------------
+  // Sorting
+  // ------------------------------
 
-// ==============================
-// HITUNG DASHBOARD
-// ==============================
+  const sortType = sortSelect.value;
 
-function tampilDashboard(data) {
+  if (sortType === "date") {
+    filteredTodos.sort((a, b) => {
+      return new Date(a.date) - new Date(b.date);
+    });
+  } else if (sortType === "priority") {
+    const priorityValue = {
+      High: 1,
+      Medium: 2,
+      Low: 3,
+    };
 
-    totalInvoice.textContent = data.length;
+    filteredTodos.sort((a, b) => {
+      return priorityValue[a.priority] - priorityValue[b.priority];
+    });
+  } else if (sortType === "name") {
+    filteredTodos.sort((a, b) => {
+      return a.task.localeCompare(b.task);
+    });
+  }
 
-    const pendapatan = data.reduce((total, trx) => {
-        return total + trx.total;
-    }, 0);
+  // ------------------------------
+  // Kosongkan table
+  // ------------------------------
 
-    totalPendapatan.textContent = formatRupiah(pendapatan);
+  todoList.innerHTML = "";
 
-    const lunas = data.filter(trx =>
-        trx.payment_status.toLowerCase() === "paid"
-    );
+  // ------------------------------
+  // Empty state
+  // ------------------------------
 
-    invoiceLunas.textContent = lunas.length;
+  if (filteredTodos.length === 0) {
+    emptyState.classList.add("show");
+  } else {
+    emptyState.classList.remove("show");
+  }
 
-    invoiceBelum.textContent = data.length - lunas.length;
+  // ------------------------------
+  // Buat setiap task
+  // ------------------------------
 
-}
+  filteredTodos.forEach((todo) => {
+    const row = document.createElement("tr");
 
-// ==============================
-// TAMPILKAN TABEL
-// ==============================
+    if (todo.completed) {
+      row.classList.add("row-completed");
+    }
 
-function tampilData(data) {
+    // Checkbox
+    const checkCell = document.createElement("td");
+    checkCell.className = "check-column";
 
-    tableBody.innerHTML = "";
+    const checkbox = document.createElement("input");
 
-    data.forEach((trx, index) => {
+    checkbox.type = "checkbox";
+    checkbox.className = "task-check";
+    checkbox.checked = todo.completed;
 
-        const row = document.createElement("tr");
+    checkbox.addEventListener("change", () => {
+      toggleComplete(todo.id);
+    });
 
-        row.innerHTML = `
-        
-        <td>${index + 1}</td>
+    checkCell.appendChild(checkbox);
 
-        <td>${trx.invoice_number}</td>
+    // Date
+    const dateCell = document.createElement("td");
 
-        <td>${formatTanggal(trx.invoice_date)}</td>
-
-        <td>${trx.company.name}</td>
-
-        <td>${trx.customer.name}</td>
-
-        <td>${trx.cashier.full_name}</td>
-
-        <td>${formatRupiah(trx.total)}</td>
-
-        <td>
-            <span class="${trx.payment_status === "paid" ? "paid" : "unpaid"}">
-                ${trx.payment_status}
-            </span>
-        </td>
-
-        <td>${trx.document_status}</td>
-
+    dateCell.innerHTML = `
+            <div class="date-text">
+                ${formatDate(todo.date)}<br>
+                ${formatTime(todo.date)}
+            </div>
         `;
 
-        tableBody.appendChild(row);
+    // Task
+    const taskCell = document.createElement("td");
 
+    const taskName = document.createElement("span");
+
+    taskName.className = "task-name";
+
+    if (todo.completed) {
+      taskName.classList.add("completed");
+    }
+
+    taskName.textContent = todo.task;
+
+    taskCell.appendChild(taskName);
+
+    // Category
+    const categoryCell = document.createElement("td");
+
+    categoryCell.innerHTML = `
+            <span class="category ${todo.category.toLowerCase()}">
+                ${todo.category}
+            </span>
+        `;
+
+    // Priority
+    const priorityCell = document.createElement("td");
+
+    priorityCell.innerHTML = `
+            <span class="priority ${todo.priority.toLowerCase()}">
+                ${todo.priority}
+            </span>
+        `;
+
+    // Notes
+    const notesCell = document.createElement("td");
+
+    notesCell.innerHTML = `
+            <span class="notes-text">
+                ${todo.notes || "-"}
+            </span>
+        `;
+
+    // Action
+    const actionCell = document.createElement("td");
+
+    const actionButtons = document.createElement("div");
+
+    actionButtons.className = "action-buttons";
+
+    // Edit
+    const editButton = document.createElement("button");
+
+    editButton.className = "edit-btn";
+
+    editButton.textContent = "Edit";
+
+    editButton.addEventListener("click", () => {
+      editTask(todo.id);
     });
 
+    // Delete
+    const deleteButton = document.createElement("button");
+
+    deleteButton.className = "delete-btn";
+
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", () => {
+      deleteTask(todo.id);
+    });
+
+    actionButtons.appendChild(editButton);
+    actionButtons.appendChild(deleteButton);
+
+    actionCell.appendChild(actionButtons);
+
+    // Masukkan semua cell
+    row.appendChild(checkCell);
+    row.appendChild(dateCell);
+    row.appendChild(taskCell);
+    row.appendChild(categoryCell);
+    row.appendChild(priorityCell);
+    row.appendChild(notesCell);
+    row.appendChild(actionCell);
+
+    todoList.appendChild(row);
+  });
+
+  resultCount.textContent = `${filteredTodos.length} task${filteredTodos.length !== 1 ? "s" : ""}`;
+
+  updateDashboard();
+
+  renderCalendar();
 }
 
-// ==============================
-// SEARCH
-// ==============================
+// ========================================
+// 11. TAMBAH / UPDATE TASK
+// ========================================
 
-searchInput.addEventListener("keyup", function () {
+taskForm.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    const keyword = this.value.toLowerCase();
+  const taskData = {
+    task: taskInput.value.trim(),
 
-    const hasil = transactions.filter(trx =>
+    date: dateInput.value,
 
-        trx.invoice_number.toLowerCase().includes(keyword) ||
+    category: categoryInput.value,
 
-        trx.company.name.toLowerCase().includes(keyword) ||
+    priority: priorityInput.value,
 
-        trx.customer.name.toLowerCase().includes(keyword)
+    notes: notesInput.value.trim(),
 
-    );
+    completed: false,
+  };
 
-    tampilData(hasil);
+  // ------------------------------
+  // UPDATE
+  // ------------------------------
 
-    tampilDashboard(hasil);
+  if (editingId !== null) {
+    const index = todos.findIndex((todo) => todo.id === editingId);
 
+    if (index !== -1) {
+      // Boolean completed tetap dipertahankan
+      todos[index] = {
+        ...todos[index],
+        ...taskData,
+      };
+    }
+
+    showToast("Task berhasil diperbarui");
+  }
+
+  // ------------------------------
+  // ADD
+  // ------------------------------
+  else {
+    const newTodo = {
+      id: Date.now(),
+
+      ...taskData,
+    };
+
+    todos.push(newTodo);
+
+    showToast("Task berhasil ditambahkan");
+  }
+
+  closeModal();
+
+  renderTodos();
 });
 
-// ==============================
-// LOAD PERTAMA
-// ==============================
+// ========================================
+// 12. EDIT TASK
+// ========================================
 
-tampilData(transactions);
+function editTask(id) {
+  const todo = todos.find((todo) => todo.id === id);
 
-tampilDashboard(transactions);
+  if (!todo) return;
+
+  editingId = id;
+
+  modalTitle.textContent = "Edit Task";
+
+  taskInput.value = todo.task;
+
+  dateInput.value = todo.date;
+
+  categoryInput.value = todo.category;
+
+  priorityInput.value = todo.priority;
+
+  notesInput.value = todo.notes;
+
+  taskModal.style.display = "flex";
+
+  setTimeout(() => {
+    taskModal.classList.add("show");
+  }, 10);
+
+  taskModal.setAttribute("aria-hidden", "false");
+
+  taskInput.focus();
+}
+
+// ========================================
+// 13. DELETE TASK
+// ========================================
+
+function deleteTask(id) {
+  const todo = todos.find((todo) => todo.id === id);
+
+  if (!todo) return;
+
+  const confirmDelete = confirm(`Hapus task "${todo.task}"?`);
+
+  if (!confirmDelete) return;
+
+  todos = todos.filter((todo) => todo.id !== id);
+
+  showToast("Task berhasil dihapus");
+
+  renderTodos();
+}
+
+// ========================================
+// 14. CHECKBOX / BOOLEAN
+// ========================================
+
+function toggleComplete(id) {
+  const todo = todos.find((todo) => todo.id === id);
+
+  if (!todo) return;
+
+  // Boolean
+  todo.completed = !todo.completed;
+
+  if (todo.completed) {
+    showToast("Task selesai ✓");
+  } else {
+    showToast("Task dikembalikan");
+  }
+
+  renderTodos();
+}
+
+// ========================================
+// 15. CLEAR COMPLETED
+// ========================================
+
+clearCompletedBtn.addEventListener("click", function () {
+  const completedTasks = todos.filter((todo) => todo.completed);
+
+  if (completedTasks.length === 0) {
+    showToast("Tidak ada task selesai");
+
+    return;
+  }
+
+  const confirmClear = confirm(
+    `Hapus ${completedTasks.length} task yang sudah selesai?`,
+  );
+
+  if (!confirmClear) return;
+
+  todos = todos.filter((todo) => !todo.completed);
+
+  showToast("Task selesai berhasil dihapus");
+
+  renderTodos();
+});
+
+// ========================================
+// 16. DASHBOARD
+// ========================================
+
+function updateDashboard() {
+  const total = todos.length;
+
+  const completed = todos.filter((todo) => todo.completed).length;
+
+  const remaining = total - completed;
+
+  totalCount.textContent = total;
+
+  completedCount.textContent = completed;
+
+  remainingCount.textContent = remaining;
+
+  let progress = 0;
+
+  if (total > 0) {
+    progress = Math.round((completed / total) * 100);
+  }
+
+  progressText.textContent = `${progress}%`;
+
+  progressBar.style.width = `${progress}%`;
+}
+
+// ========================================
+// 17. TODAY / TOMORROW TAB
+// ========================================
+
+todayTab.addEventListener("click", function () {
+  currentTab = "today";
+
+  todayTab.classList.add("active");
+
+  tomorrowTab.classList.remove("active");
+
+  renderTodos();
+});
+
+tomorrowTab.addEventListener("click", function () {
+  currentTab = "tomorrow";
+
+  tomorrowTab.classList.add("active");
+
+  todayTab.classList.remove("active");
+
+  renderTodos();
+});
+
+// ========================================
+// 18. SEARCH
+// ========================================
+
+searchInput.addEventListener("input", function () {
+  renderTodos();
+});
+
+// ========================================
+// 19. FILTER CATEGORY
+// ========================================
+
+filterCategory.addEventListener("change", function () {
+  renderTodos();
+});
+
+// ========================================
+// 20. SORT
+// ========================================
+
+sortSelect.addEventListener("change", function () {
+  renderTodos();
+});
+
+// ========================================
+// 21. DARK MODE
+// ========================================
+
+themeBtn.addEventListener("click", function () {
+  document.body.classList.toggle("dark");
+
+  if (document.body.classList.contains("dark")) {
+    themeBtn.textContent = "☀";
+
+    localStorage.setItem("theme", "dark");
+  } else {
+    themeBtn.textContent = "☾";
+
+    localStorage.setItem("theme", "light");
+  }
+});
+
+// ========================================
+// 22. LOAD DARK MODE
+// ========================================
+
+function loadTheme() {
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark");
+
+    themeBtn.textContent = "☀";
+  }
+}
+
+// ========================================
+// 23. TOAST
+// ========================================
+
+let toastTimer;
+
+function showToast(message) {
+  clearTimeout(toastTimer);
+
+  toast.textContent = message;
+
+  toast.classList.add("show");
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2500);
+}
+
+// ========================================
+// 24. CALENDAR
+// ========================================
+
+function renderCalendar() {
+  calendarDates.innerHTML = "";
+
+  const year = currentCalendarDate.getFullYear();
+
+  const month = currentCalendarDate.getMonth();
+
+  const monthName = currentCalendarDate.toLocaleDateString("id-ID", {
+    month: "long",
+    year: "numeric",
+  });
+
+  currentMonth.textContent = monthName;
+
+  const firstDay = new Date(year, month, 1).getDay();
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const previousMonthDays = new Date(year, month, 0).getDate();
+
+  // ------------------------------
+  // Previous month
+  // ------------------------------
+
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const cell = document.createElement("div");
+
+    cell.className = "other-month";
+
+    cell.innerHTML = `
+            <span class="day-number">
+                ${previousMonthDays - i}
+            </span>
+        `;
+
+    calendarDates.appendChild(cell);
+  }
+
+  // ------------------------------
+  // Current month
+  // ------------------------------
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const cell = document.createElement("div");
+
+    cell.className = "calendar-cell";
+
+    const isCurrentToday =
+      day === new Date().getDate() &&
+      month === new Date().getMonth() &&
+      year === new Date().getFullYear();
+
+    if (isCurrentToday) {
+      cell.classList.add("today-cell");
+    }
+
+    const dayNumber = document.createElement("span");
+
+    dayNumber.className = "day-number";
+
+    dayNumber.textContent = day;
+
+    cell.appendChild(dayNumber);
+
+    const taskContainer = document.createElement("div");
+
+    taskContainer.className = "calendar-tasks";
+
+    // Task pada tanggal tersebut
+    const dayTasks = todos.filter((todo) => {
+      const date = new Date(todo.date);
+
+      return (
+        date.getDate() === day &&
+        date.getMonth() === month &&
+        date.getFullYear() === year
+      );
+    });
+
+    dayTasks.forEach((todo) => {
+      const taskButton = document.createElement("button");
+
+      taskButton.className = "calendar-task";
+
+      if (todo.completed) {
+        taskButton.classList.add("done");
+      }
+
+      taskButton.textContent = todo.task;
+
+      taskButton.title = todo.task;
+
+      taskButton.addEventListener("click", () => {
+        editTask(todo.id);
+      });
+
+      taskContainer.appendChild(taskButton);
+    });
+
+    cell.appendChild(taskContainer);
+
+    calendarDates.appendChild(cell);
+  }
+
+  // ------------------------------
+  // Next month
+  // ------------------------------
+
+  const totalCells = firstDay + daysInMonth;
+
+  const remainingCells = Math.ceil(totalCells / 7) * 7 - totalCells;
+
+  for (let i = 1; i <= remainingCells; i++) {
+    const cell = document.createElement("div");
+
+    cell.className = "other-month";
+
+    cell.innerHTML = `
+            <span class="day-number">
+                ${i}
+            </span>
+        `;
+
+    calendarDates.appendChild(cell);
+  }
+
+  calendarTaskCount.textContent = `${todos.length} total task`;
+}
+
+// ========================================
+// 25. CALENDAR - PREVIOUS MONTH
+// ========================================
+
+prevMonth.addEventListener("click", function () {
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+
+  renderCalendar();
+});
+
+// ========================================
+// 26. CALENDAR - NEXT MONTH
+// ========================================
+
+nextMonth.addEventListener("click", function () {
+  currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+
+  renderCalendar();
+});
+
+// ========================================
+// 27. CALENDAR - TODAY
+// ========================================
+
+todayBtn.addEventListener("click", function () {
+  currentCalendarDate = new Date();
+
+  renderCalendar();
+});
+
+// ========================================
+// 28. BUTTON ADD TASK
+// ========================================
+
+addTaskBtn.addEventListener("click", function () {
+  openModal();
+});
+
+// ========================================
+// 29. CLOSE MODAL
+// ========================================
+
+closeModalBtn.addEventListener("click", function () {
+  closeModal();
+});
+
+cancelBtn.addEventListener("click", function () {
+  closeModal();
+});
+
+// ========================================
+// 30. KLIK AREA LUAR MODAL
+// ========================================
+
+taskModal.addEventListener("click", function (event) {
+  if (event.target === taskModal) {
+    closeModal();
+  }
+});
+
+// ========================================
+// 31. ESC UNTUK CLOSE MODAL
+// ========================================
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    if (taskModal.classList.contains("show")) {
+      closeModal();
+    }
+  }
+});
+
+// ========================================
+// 32. INISIALISASI
+// ========================================
+
+loadTheme();
+
+renderTodos();
+
+renderCalendar();
