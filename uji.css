@@ -1,343 +1,556 @@
-/* ==========================
-   GOOGLE FONT
-========================== */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-
-/* ==========================
+/* =====================================================
    RESET
-========================== */
+===================================================== */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+
+/* =====================================================
+   BODY
+===================================================== */
 
 body {
-  font-family: "Poppins", sans-serif;
-  background: #eef2f7;
-  color: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
 }
 
-/* ==========================
+
+/* =====================================================
    HEADER
-========================== */
+===================================================== */
 
 header {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  color: #fff;
-  padding: 35px;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color: white;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.15);
 }
 
 header h1 {
-  font-size: 34px;
-  font-weight: 700;
+    font-size: 32px;
+    margin-bottom: 8px;
 }
 
 header p {
-  margin-top: 8px;
-  opacity: 0.9;
-  font-size: 15px;
+    font-size: 15px;
+    opacity: 0.9;
 }
 
-/* ==========================
+
+/* =====================================================
    MAIN
-========================== */
+===================================================== */
 
 main {
-  width: 95%;
-  max-width: 1400px;
-  margin: 35px auto;
+    width: 95%;
+    max-width: 1400px;
+
+    margin: 30px auto;
 }
 
-/* ==========================
-   SUMMARY
-========================== */
+
+/* =====================================================
+   SUMMARY CARD
+===================================================== */
 
 .summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-  margin-bottom: 30px;
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            3,
+            minmax(0, 1fr)
+        );
+
+    gap: 20px;
+
+    margin-bottom: 25px;
 }
 
 .card {
-  background: #fff;
-  padding: 25px;
-  border-radius: 18px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  transition: 0.3s;
-  border-left: 6px solid #2563eb;
-}
+    background: white;
 
-.card:hover {
-  transform: translateY(-8px);
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.08);
+
+    border-left:
+        5px solid #2563eb;
 }
 
 .card h3 {
-  color: #666;
-  font-size: 15px;
-  margin-bottom: 10px;
+    font-size: 14px;
+
+    color: #64748b;
+
+    margin-bottom: 10px;
 }
 
 .card h2 {
-  color: #2563eb;
-  font-size: 32px;
-  font-weight: 700;
+    font-size: 28px;
+
+    color: #2563eb;
 }
-/* ==========================
+
+
+/* =====================================================
    TOOLBAR
-========================== */
+===================================================== */
 
 .toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 25px;
-  flex-wrap: wrap;
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
 }
 
-.toolbar input {
-  flex: 1;
-  min-width: 250px;
-  padding: 12px 15px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  outline: none;
-  font-size: 14px;
-  transition: .3s;
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+#searchInvoice {
+    flex: 1;
+
+    padding: 12px 15px;
+
+    border:
+        1px solid #cbd5e1;
+
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    background: white;
 }
 
-.toolbar input:focus {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+#searchInvoice:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(37, 99, 235, 0.12);
 }
+
+
+/* =====================================================
+   TOOLBAR BUTTON
+===================================================== */
 
 .toolbar-button {
-  display: flex;
-  gap: 10px;
+    display: flex;
+
+    gap: 10px;
 }
 
-/* ==========================
-   TABLE
-========================== */
 
-.table-section {
-  background: #fff;
-  padding: 25px;
-  border-radius: 18px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  overflow: auto;
-  margin-bottom: 30px;
-}
-
-.table-section h2 {
-  margin-bottom: 20px;
-  color: #1d4ed8;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 900px;
-}
-
-thead {
-  background: #2563eb;
-  color: white;
-}
-
-th {
-  padding: 16px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-td {
-  padding: 15px;
-  text-align: center;
-  border-bottom: 1px solid #e5e7eb;
-  font-size: 14px;
-}
-
-tbody tr {
-  transition: 0.25s;
-}
-
-tbody tr:hover {
-  background: #eff6ff;
-}
-
-/* ==========================
-   BUTTON
-========================== */
+/* =====================================================
+   SEMUA BUTTON
+===================================================== */
 
 button {
-  background: #2563eb;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 9px 18px;
-  cursor: pointer;
-  font-weight: 500;
-  transition: 0.3s;
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 11px 18px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        background 0.2s;
 }
 
 button:hover {
-  background: #1d4ed8;
-  transform: scale(1.05);
+    transform: translateY(-2px);
 }
 
-/* ==========================
+button:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   BUTTON TAMBAH
+===================================================== */
+
+#btnTambah {
+    background: #2563eb;
+
+    color: white;
+}
+
+#btnTambah:hover {
+    background: #1d4ed8;
+}
+
+
+/* =====================================================
+   BUTTON REFRESH
+===================================================== */
+
+#btnRefresh {
+    background: #64748b;
+
+    color: white;
+}
+
+#btnRefresh:hover {
+    background: #475569;
+}
+
+
+/* =====================================================
+   TABLE SECTION
+===================================================== */
+
+.table-section {
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.08);
+
+    margin-bottom: 25px;
+}
+
+.table-section h2 {
+    margin-bottom: 20px;
+
+    font-size: 20px;
+
+    color: #1e293b;
+}
+
+
+/* =====================================================
+   TABLE WRAPPER
+===================================================== */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+table {
+    width: 100%;
+
+    min-width: 900px;
+
+    border-collapse: collapse;
+}
+
+
+/* =====================================================
+   TABLE HEADER
+===================================================== */
+
+thead {
+    background: #2563eb;
+
+    color: white;
+}
+
+th {
+    padding: 14px 12px;
+
+    font-size: 13px;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   TABLE BODY
+===================================================== */
+
+td {
+    padding: 14px 12px;
+
+    border-bottom:
+        1px solid #e2e8f0;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+
+/* =====================================================
    STATUS
-========================== */
+===================================================== */
 
 .status-paid {
-  background: #dcfce7;
-  color: #15803d;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 600;
-  display: inline-block;
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: #dcfce7;
+
+    color: #15803d;
+
+    font-size: 12px;
+
+    font-weight: 700;
 }
+
 
 .status-unpaid {
-  background: #fee2e2;
-  color: #dc2626;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 600;
-  display: inline-block;
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    background: #fee2e2;
+
+    color: #dc2626;
+
+    font-size: 12px;
+
+    font-weight: 700;
 }
 
-.status-draft {
-  background: #fef3c7;
-  color: #d97706;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 600;
-  display: inline-block;
+
+/* =====================================================
+   BUTTON DETAIL
+===================================================== */
+
+.btn-detail {
+    background: #2563eb;
+
+    color: white;
+
+    padding: 7px 12px;
+
+    margin-right: 5px;
+
+    font-size: 12px;
 }
 
-.status-publish {
-  background: #dbeafe;
-  color: #1d4ed8;
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-weight: 600;
-  display: inline-block;
+.btn-detail:hover {
+    background: #1d4ed8;
 }
 
-/* ==========================
-   DETAIL
-========================== */
+
+/* =====================================================
+   BUTTON DELETE
+===================================================== */
+
+.btn-delete {
+    background: #dc2626;
+
+    color: white;
+
+    padding: 7px 12px;
+
+    font-size: 12px;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+
+/* =====================================================
+   DETAIL SECTION
+===================================================== */
 
 .detail-section {
-  background: #fff;
-  padding: 30px;
-  border-radius: 18px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    background: white;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 5px 15px
+        rgba(0, 0, 0, 0.08);
 }
 
 .detail-section h2 {
-  margin-bottom: 20px;
-  color: #1d4ed8;
+    margin-bottom: 20px;
+
+    font-size: 20px;
+
+    color: #1e293b;
 }
 
+
+/* =====================================================
+   DETAIL CONTENT
+===================================================== */
+
 #invoiceDetail {
-  line-height: 1.9;
+    line-height: 1.8;
+
+    color: #475569;
 }
 
 #invoiceDetail h3 {
-  color: #2563eb;
-  margin-bottom: 15px;
+    color: #2563eb;
+
+    margin-bottom: 12px;
 }
 
 #invoiceDetail p {
-  margin-bottom: 8px;
+    margin-bottom: 6px;
+}
+
+#invoiceDetail hr {
+    border: none;
+
+    border-top:
+        1px solid #e2e8f0;
+
+    margin: 20px 0;
 }
 
 #invoiceDetail ul {
-  margin-left: 20px;
-  margin-top: 10px;
+    margin-left: 25px;
 }
 
 #invoiceDetail li {
-  margin-bottom: 6px;
+    margin-bottom: 12px;
 }
 
-/* ==========================
+
+/* =====================================================
    SCROLLBAR
-========================== */
+===================================================== */
 
 ::-webkit-scrollbar {
-  height: 8px;
-  width: 8px;
-}
+    width: 8px;
 
-::-webkit-scrollbar-thumb {
-  background: #2563eb;
-  border-radius: 20px;
+    height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ddd;
+    background: #e2e8f0;
 }
 
-/* ==========================
-   RESPONSIVE
-========================== */
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+
+    border-radius: 10px;
+}
+
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
 
 @media (max-width: 900px) {
-  header h1 {
-    font-size: 28px;
-  }
 
-  .summary {
-    grid-template-columns: 1fr;
-  }
+    .summary {
+        grid-template-columns:
+            1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .toolbar-button {
+        width: 100%;
+    }
+
+    .toolbar-button button {
+        flex: 1;
+    }
+
 }
+
+
+/* =====================================================
+   RESPONSIVE HP
+===================================================== */
 
 @media (max-width: 600px) {
-  main {
-    width: 96%;
-  }
 
-  header {
-    padding: 25px;
-  }
+    header {
+        padding: 25px 15px;
+    }
 
-  header h1 {
-    font-size: 24px;
-  }
+    header h1 {
+        font-size: 25px;
+    }
 
-  .card h2 {
-    font-size: 26px;
-  }
+    main {
+        width: 94%;
 
-  th,
-  td {
-    font-size: 13px;
-    padding: 12px;
-  }
+        margin-top: 20px;
+    }
 
-  button {
-    padding: 7px 12px;
-    font-size: 12px;
-  }
-}
-.toolbar {
-  flex-direction: column;
-  align-items: stretch;
-}
+    .card {
+        padding: 20px;
+    }
 
-.toolbar-button {
-  width: 100%;
-}
+    .card h2 {
+        font-size: 24px;
+    }
 
-.toolbar-button button {
-  flex: 1;
+    .table-section,
+    .detail-section {
+        padding: 18px;
+    }
+
+    button {
+        padding: 10px 13px;
+    }
+
 }

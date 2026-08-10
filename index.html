@@ -1,96 +1,279 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Dashboard Invoice</title>
+<head>
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="uji.css" />
-  </head>
+    <meta charset="UTF-8">
 
-  <body>
-    <!-- ================= HEADER ================= -->
-    <header class="container">
-      <h1>Dashboard Invoice</h1>
-      <p>Daftar Transaksi Menggunakan DOM</p>
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Dashboard Invoice
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="uji.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <header>
+
+        <h1>
+            Dashboard Invoice
+        </h1>
+
+        <p>
+            Kelola data transaksi dengan mudah
+        </p>
+
     </header>
 
-    <!-- ================= MAIN ================= -->
-    <main class="container">
-      <!-- ============ RINGKASAN ============ -->
-      <section class="summary">
-        <div class="card">
-          <h3>Total Invoice</h3>
-          <h2 id="totalInvoice">0</h2>
-        </div>
 
-        <div class="card">
-          <h3>Total Pendapatan</h3>
-          <h2 id="totalPendapatan">Rp 0</h2>
-        </div>
 
-        <div class="card">
-          <h3>Invoice Paid</h3>
-          <h2 id="invoicePaid">0</h2>
-        </div>
-      </section>
+    <!-- =================================================
+         MAIN
+    ================================================== -->
 
-      <!-- ============ TOOLBAR ============ -->
-      <section class="toolbar">
-        <input
-          type="text"
-          id="searchInvoice"
-          placeholder="🔍 Cari Nomor Invoice..."
-        />
+    <main>
 
-        <div class="toolbar-button">
-          <button id="btnTambah">➕ Tambah</button>
 
-          <button id="btnRefresh">🔄 Refresh</button>
-        </div>
-      </section>
+        <!-- =================================================
+             SUMMARY
+        ================================================== -->
 
-      <!-- ============ TABEL TRANSAKSI ============ -->
-      <section class="table-section">
-        <h2>Daftar Transaksi</h2>
+        <section class="summary">
 
-        <table class="invoice-table">
-          <thead>
-            <tr>
-              <th>No</th>
-              <th>No Invoice</th>
-              <th>Tanggal</th>
-              <th>Customer</th>
-              <th>Kasir</th>
-              <th>Total</th>
-              <th>Status</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
 
-          <tbody id="transactionTable">
-            <!-- Data akan ditampilkan oleh JavaScript -->
-          </tbody>
-        </table>
-      </section>
+            <!-- TOTAL INVOICE -->
 
-      <!-- ============ DETAIL INVOICE ============ -->
-      <section class="detail-section">
-        <h2>Detail Invoice</h2>
+            <div class="card">
 
-        <div id="invoiceDetail" class="invoice-detail">
-          <p>
-            Klik tombol
-            <strong>Detail</strong>
-            untuk melihat informasi invoice.
-          </p>
-        </div>
-      </section>
+                <h3>
+                    Total Invoice
+                </h3>
+
+                <h2 id="totalInvoice">
+                    0
+                </h2>
+
+            </div>
+
+
+
+            <!-- TOTAL PENDAPATAN -->
+
+            <div class="card">
+
+                <h3>
+                    Total Pendapatan
+                </h3>
+
+                <h2 id="totalPendapatan">
+                    Rp0
+                </h2>
+
+            </div>
+
+
+
+            <!-- INVOICE PAID -->
+
+            <div class="card">
+
+                <h3>
+                    Invoice Paid
+                </h3>
+
+                <h2 id="invoicePaid">
+                    0
+                </h2>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             TOOLBAR
+        ================================================== -->
+
+        <section class="toolbar">
+
+
+            <!-- SEARCH -->
+
+            <input
+                type="text"
+                id="searchInvoice"
+                placeholder="Cari invoice, customer, atau kasir..."
+            >
+
+
+            <!-- BUTTON -->
+
+            <div class="toolbar-button">
+
+
+                <button
+                    type="button"
+                    id="btnTambah"
+                >
+                    + Tambah
+                </button>
+
+
+                <button
+                    type="button"
+                    id="btnRefresh"
+                >
+                    ↻ Refresh
+                </button>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             TABLE
+        ================================================== -->
+
+        <section class="table-section">
+
+
+            <h2>
+                Daftar Transaksi
+            </h2>
+
+
+            <div class="table-wrapper">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                No
+                            </th>
+
+                            <th>
+                                Invoice
+                            </th>
+
+                            <th>
+                                Tanggal
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Kasir
+                            </th>
+
+                            <th>
+                                Total
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                            <th>
+                                Aksi
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="transactionTable">
+
+                        <tr>
+
+                            <td colspan="8">
+                                Memuat data...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             DETAIL
+        ================================================== -->
+
+        <section class="detail-section">
+
+
+            <h2>
+                Detail Invoice
+            </h2>
+
+
+            <div id="invoiceDetail">
+
+                <p>
+                    Klik tombol
+                    <strong>Detail</strong>
+                    pada transaksi untuk melihat
+                    informasi lengkap.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
     </main>
 
-    <!-- JavaScript -->
+
+
+    <!-- =================================================
+         JAVASCRIPT
+    ================================================== -->
+
     <script src="index.js"></script>
-  </body>
+
+
+</body>
+
 </html>
+```
